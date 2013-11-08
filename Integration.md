@@ -2,7 +2,7 @@ You can use Mirage with other frameworks such as Spring Framework or Google Guic
 
 Spring Framework
 --------
-Mirage can work with [Spring Framework](http://www.springsource.org/) using ```SpringConnectionProvider```
+ Mirage can work with [Spring Framework](http://www.springsource.org/) using ```SpringConnectionProvider```
 instead of ```DefaultConnectionProvider```.
 
 ```xml
@@ -29,7 +29,7 @@ instead of ```DefaultConnectionProvider```.
 </bean>
 ```
 
-You can use ```SqlManager``` as follow in your code:
+ You can use ```SqlManager``` as follow in your code:
 
 ```java
 private SqlManager sqlManager;
@@ -45,11 +45,11 @@ public void execute(){
 }
 ```
 
-In Spring Framework, JDBC connection information are defined in Spring bean definition file, and transaction is controlled by AOP. So you don't need to make jdbc.properties and don't need to use ```Session``` and ```SessionFactory```.
+ In Spring Framework, JDBC connection information are defined in Spring bean definition file, and transaction is controlled by AOP. So you don't need to make jdbc.properties and don't need to use ```Session``` and ```SessionFactory```.
 
 Google Guice
 --------
-You can use Mirage with [Google Guice](http://code.google.com/p/google-guice/) using ```MirageModule```.
+ You can use Mirage with [Google Guice](http://code.google.com/p/google-guice/) using ```MirageModule```.
 
 ```java
 Injector injector = Guice.createInjector(new MirageModule());
@@ -72,7 +72,7 @@ try {
 }
 ```
 
-It supports ```@Transactional``` for automatic transaction control. It applies ```TransactionInterceptor``` to methods of managed components. ```TransactionInterceptor``` begins and commits / rollbacks a transaction automatically around the applied method. Of course, you can use ```OpenSessionInViewFilter``` instead of ```@Transactional``` in the web application.
+ ```MirageModule``` supports ```@Transactional``` for automatic transaction control. It applies ```TransactionInterceptor``` to methods of managed components. ```TransactionInterceptor``` begins and commits / rollbacks a transaction automatically around the applied method. Of course, you can use ```OpenSessionInViewFilter``` instead of ```@Transactional``` in the web application.
 
 ```java
 public class EmployeeDao {
@@ -99,7 +99,7 @@ dao.insertEmployee(employee);
 
 Seasar2
 --------
-[Seasar2](http://s2container.seasar.org/2.4/en/) is a DI container which is used in Japan. Seasar2 already has a O/R mapper named S2JDBC. S2JDBC is similar to Mirage because we referred S2JDBC in various respects to design Mirage. However you can use Mirage instead of S2JDBC.
+ [Seasar2](http://s2container.seasar.org/2.4/en/) is a DI container which is used in Japan. Seasar2 already has a O/R mapper named S2JDBC. S2JDBC is similar to Mirage because we referred S2JDBC in various respects to design Mirage. However you can use Mirage instead of S2JDBC.
 
  Register ```SqlManager``` and ```SeasarConnectionProvider``` into your dicon file as follows:
 
@@ -108,7 +108,7 @@ Seasar2
 <component class="jp.sf.amateras.mirage.SqlManagerImpl" />
 ```
 
-You can use ```SqlManager``` as follow in your code:
+ You can use ```SqlManager``` as follow in your code:
 
 ```java
 @Resource
