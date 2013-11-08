@@ -23,8 +23,7 @@ jdbc.user=sa
 jdbc.password=
 ```
 
- [Note] Mirage does not provide connection pooling in default configuration.
-        If you want to enable connection pooling, see ```DBCPSessionImpl```.
+Please note that Mirage does not provide connection pooling in default configuration. If you want to enable connection pooling, see ```DBCPSessionImpl```.
 
  You can get SqlManager from ```Session```. Session is created by ```SessionFactory```. ```SessionFactory``` read jdbc.properties and initializes Session using this information.
 
