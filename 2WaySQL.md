@@ -4,8 +4,8 @@ What's 2WaySQL?
 --------
 2WaySQL is the plain old SQL template. You can specify parameters and conditions using SQL comment. So these SQLs are executable using SQL client tools. This feature based on Japanese O/R mapping framework [S2JDBC](http://s2container.seasar.org/2.4/ja/s2jdbc.html).
 
-### Parameter
-
+Parameter
+--------
 You can specify the parameter with ```/*parameter name*/``` comment. Here is the most simple example of parameter comment usage:
 
 ```sql
@@ -22,8 +22,8 @@ WHERE AUTHOR = ?
 ORDER BY BOOK_ID ASC
 ```
 
-### String Replacement
-
+String Replacement
+--------
 ```/*$parameter name*/``` makes string replacement. See the following example:
 
 ```sql
@@ -33,8 +33,8 @@ ORDER BY /*$orderByColumn*/BOOK_ID ASC
 
 Mirage replaces ```/*$orderByColumn*/``` with given parameter string. This is mere string replacement, not place holder. So Mirage checks whether the semicolon is included in the string. If semicolon is included, Mirage throws an exception.
 
-### IF, ELSE, END
-
+IF, ELSE, END
+--------
 You can assemble SQL dynamically using ```IF```, ```ELSE``` and ```END``` comment. The following SQL is a example of IF comment usage. IF condition is written as [OGNL](http://www.opensymphony.com/ognl/) expression.
 
 ```sql
@@ -57,8 +57,8 @@ WHERE
 ORDER BY BOOK_ID ASC
 ```
 
-### BEGIN, END
-
+BEGIN, END
+--------
 At first, see the following SQL:
 
 ```sql
