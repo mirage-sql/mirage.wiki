@@ -32,7 +32,7 @@ Session session = SessionFactory.getSession();
 SqlManager sqlManager = session.getSqlManager();
 ```
 
- If you want to use Mirage with DI container such as Spring Framework or Google Guice, you have to configure Mirage for these container. See details in [[Integration]].
+ If you want to use Mirage with DI container such as Spring Framework or Google Guice, you have to configure Mirage for these container. See details at [[Integration]].
 
 OpenSessionInViewFilter
 --------
