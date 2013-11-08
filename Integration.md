@@ -34,7 +34,6 @@ You can use ```SqlManager``` as follow in your code:
 ```java
 private SqlManager sqlManager;
 
-
 public void setSqlManager(SqlManager sqlManager){
   this.sqlManager = sqlManager;
 }
@@ -73,7 +72,7 @@ try {
 }
 ```
 
-```MirageModule``` supports ```@Transactional``` for automatic transaction control. It applies ```TransactionInterceptor``` to methods of managed components. ```TransactionInterceptor``` begins and commits / rollbacks a transaction automatically around the applied method. Of course, you can use ```OpenSessionInViewFilter``` instead of ```@Transactional``` in the web application.
+It supports ```@Transactional``` for automatic transaction control. It applies ```TransactionInterceptor``` to methods of managed components. ```TransactionInterceptor``` begins and commits / rollbacks a transaction automatically around the applied method. Of course, you can use ```OpenSessionInViewFilter``` instead of ```@Transactional``` in the web application.
 
 ```java
 public class EmployeeDao {
