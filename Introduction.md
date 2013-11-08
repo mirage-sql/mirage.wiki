@@ -1,14 +1,12 @@
 What's Mirage?
 --------
- Mirage is an easy and powerful SQL centric database access library. It provides two main features below:
+ Mirage is an easy and powerful SQL centric database access library. 
 
-- 2WaySQL
+ There are many ORMs in Java already. However they can't handle complex queries well. So in the real development of business applications, we need the native SQL after all. Some ORMs support the native SQL, but most of them don't support the dynamic query ([MyBatis](https://code.google.com/p/mybatis/) is one of a few of the exceptions). We have to assemble the dynamic query by string operation and the native SQL causes the indexed parameter hell also.
 
-   The main feature of Mirage is 2WaySQL. This makes plain old SQL template, and it is executable using any SQL client tools because parameters and conditions are written as SQL comment.
+ Mirage supports the dynamic query with the named parameter at the external SQL files. They are embedded as SQL comment. So externalized SQL files are dynamic SQL template and they are also plain SQL which are executable using any SQL client tools. By this feature, the dynamic SQL template in Mirage is called __2WaySQL__. It will solve issues described above. 
 
-- SQL less Update
-
-   Generally, update processing are simpler than search processing. However, especially, large INSERT SQL brings us the considerable pain. In the Mirage, you can insert / update / delete records using entity class (without SQL).
+ In addition, Generally, update processing are simpler than search processing. However, especially, large INSERT SQL brings us the considerable pain. Mirage also provide the easy way to insert / update / delete records using entity class (without SQL).
 
 Quick Start
 --------
