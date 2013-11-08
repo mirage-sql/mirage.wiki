@@ -165,7 +165,7 @@ sqlManager.insertEntity(entity);
 Book book = sqlManager.findEntity(Book.class, bookId);
 ```
 
- [Note] Mirage does not support relationship between entities because it may bring complexity into Mirage.
+ Please note that Mirage does not support relationship between entities because it may bring complexity into Mirage.
 
 ### Iteration Search
 
