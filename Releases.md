@@ -4,25 +4,14 @@ mirage 1.2.0 - 8 Sep 2013
 - Apply Bootstrap theme to the generated Maven site.
 - Added ```H2Dialect```.
 
-mirage 1.1.6 and mirage-scala 0.0.5 - 15 Nov 2012
+mirage 1.1.6 - 15 Nov 2012
 --------
 - Small bug fix and improvements about extendabillity.
-
-mirage-scala 0.0.4 - 15 Apr 2012
---------
-- SqlManager interface is modified to use generics type parameter to specify the entity class instead of classOf.
-- Added ```Pk[T]```, ```Id[T]``` and ```Auto``` to wrap the primary key.
-- Default constructor is no longer required in entity case the class.
 
 mirage 1.1.5 - 15 Apr 2012
 --------
 - Improve: ```DefaultResultEntityCreator``` can find @Column annotation if ```ResultSetMetaData#columnName``` and ```Column#name```'s letter case does not match.
 - Fixed: Invalid dependency of ```TransactionInterceptor``` in ```MirageModule```.
-
-mirage-scala 0.0.3 - 29 Jan 2012
---------
-- Case class (immutable model) is available as entity.
-- ```Option[T]``` is available as property type.
 
 mirage 1.1.4 - 27 Jan 2012
 --------
@@ -38,13 +27,8 @@ mirage 1.1.4 - 27 Jan 2012
 - Added ```BreakIterationException``` to discontinue iteration search.
 - BugFix: ```@Column``` is available for the select query.
 
-mirage-scala 0.0.2 - 20 Sep 2011
---------
-- Improves interface of ```SqlManager```.
-- Added methods for batch updating to ```SqlManager```.
-- Moved to sbt 0.10 from 0.7.
 
-mirage 1.1.3 / mirage-scala 0.0.1 - 6 Aug 2011
+mirage 1.1.3 - 6 Aug 2011
 --------
 - Added ```SchemaUpdater``` and ```SchemaUpdateListener``` to update database schema automatically.
 - Added ```Session#setRollbackOnly()``` and ```Session#isRollbackOnly()``` to rollback transaction without exception.
@@ -52,7 +36,6 @@ mirage 1.1.3 / mirage-scala 0.0.1 - 6 Aug 2011
 - Oracle hint support in 2-way SQL
 - Added ```ResultEntityCreator``` interface to extends ```SqlManager```.
 - Added ```PropertyExtractor``` interface to extends ```BeanDesc```.
-- Scala wrapper named mirage-scala is available.
 
 mirage 1.1.2 - 1 May 2011
 --------
