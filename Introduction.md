@@ -1,6 +1,6 @@
 What's Mirage?
 --------
- Mirage is an easy and powerful SQL centric database access library.
+ Mirage is an easy and powerful SQL centric database access library. It provides two main features below:
 
 - 2WaySQL
 
