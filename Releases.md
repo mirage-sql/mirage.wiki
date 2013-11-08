@@ -1,3 +1,7 @@
+mirage 1.2.1 - 9 Nov 2013
+--------
+- Initial release to the Maven central repository
+
 mirage 1.2.0 - 8 Sep 2013
 --------
 - Added enum property type support which contains some internal interface changes.
