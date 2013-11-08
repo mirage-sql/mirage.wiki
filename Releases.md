@@ -52,12 +52,12 @@ mirage 1.1.3 / mirage-scala 0.0.1 - 6 Aug 2011
 - Oracle hint support in 2-way SQL
 - Added ```ResultEntityCreator``` interface to extends ```SqlManager```.
 - Added ```PropertyExtractor``` interface to extends ```BeanDesc```.
-- Scala wrapper named __mirage-scala__ is available.
+- Scala wrapper named mirage-scala is available.
 
 mirage 1.1.2 - 1 May 2011
 --------
 - Added ```DBCPSessionImpl``` to provide connection pooling as standalone usage.
-- Added ```TransactionInterceptor``` and ```@Transactional``` for __Guice Integration__.
+- Added ```TransactionInterceptor``` and ```@Transactional``` for Guice Integration.
 - ```MockSqlManager``` came to support stored procedure / function.
 
 mirage 1.1.1 - 19 Jan 2011
@@ -80,7 +80,7 @@ mirage 1.1.0 - 15 Jan 2011
 mirage 1.0.6 - 2 Jan 2011
 --------
 - Unit Testing support
-    - Added ```MockSqlManager``` which is used in unit testing instead of ```SqlManager```. See details about Unit Testing support at the __UnitTest__ section.
+    - Added ```MockSqlManager``` which is used in unit testing instead of ```SqlManager```.
 - Ant Task
     - Added ```EntityGenTask``` for entity generation.
 
@@ -93,7 +93,7 @@ mirage 1.0.5 - 5 Oct 2010
 - BugFix: ```NullPointerException``` which is caused in conversion from NULL column value to ```java.util.Date```.
 - Possible to specify ```@In```, ```@Out```, ```@InOut```, ```@ResultSet``` for setter / getter method.
 - Added new annotations ```@Table```, ```@Column```. These annotation are used to specify table and column name.
-- Entity Generation Tool (Experimental). See the ```EntityGen``` Javadoc}} to know how to use it.
+- Entity Generation Tool (Experimental). See the ```EntityGen``` Javadoc to know how to use it.
 
 mirage 1.0.4 - 1 Sep 2010
 --------
@@ -108,7 +108,7 @@ mirage 1.0.4 - 1 Sep 2010
 
 mirage 1.0.3 - 15 Jun 2010
 --------
-- Iteration search per a record using cursor. See __IterationCallback__ and ```SqlManager#iterate()```.
+- Iteration search per a record using cursor.
 - Stored procedure / function support.
 - BugFix about ```SqlManager#insertEntity()```.
 
