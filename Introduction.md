@@ -2,19 +2,19 @@ What's Mirage?
 --------
  Mirage is an easy and powerful SQL centric database access library. 
 
- There are many ORMs in Java already. However they can't handle complex queries well. So in the real development of business applications, we need the native SQL after all. Some ORMs support the native SQL, but most of them don't support the dynamic query ([MyBatis](https://code.google.com/p/mybatis/) is one of a few of the exceptions). We have to assemble the dynamic query by string operation and the native SQL causes the indexed parameter hell also.
+ There are many Java based ORMs already, but they can't handle complex queries very well. In real-world business applications there's still the requirement to handle native SQLs. Some ORMs do support native SQLs, but most of them can't handle dynamic queries, ([MyBatis](https://code.google.com/p/mybatis/) being one of the few exceptions). Developers still need to assemble dynamic queries using error prone String operations, and due to the [PreparedStatement](http://docs.oracle.com/javase/7/docs/api/java/sql/PreparedStatement.html) shortcomings, the "indexed parameter hell" still remains an unsolved problem. 
 
- Mirage supports the dynamic query with the named parameter at the external SQL files. They are embedded as SQL comment. So externalized SQL files are dynamic SQL template and they are also plain SQL which are executable using any SQL client tools. By this feature, the dynamic SQL template in Mirage is called __2WaySQL__. It will solve issues described above. 
+ Mirage supports dynamic queries with named parameters (not indexed), all this from external SQL files. Parameters and the dynamic parts are embedded into SQL comments. So basically, an externalized Mirage SQL file is a dynamic SQL template, but it's also a plain SQL, executable by any SQL client tool. This feature: the "dynamic SQL template" of Mirage is called __2WaySQL__, and it solves all the issues mentioned above. 
 
- In addition, Generally, update processing are simpler than search processing. However, especially, large INSERT SQL brings us the considerable pain. Mirage also provide the easy way to insert / update / delete records using entity class (without SQL).
+ Usually, update operations are simpler to develop than data selection, but applications that make use of allot of such updates are quite tedious to develop. Mirage also provides an easy way to insert / update / delete records using entity classes (without writing SQLs).
 
 Quick Start
 --------
- At first, see the [[Configuration]] to setup Mirage.
+ The [[Configuration]] page details how to setup Mirage.
 
 ### First example of Mirage
 
- The basic example of searching using the SQL file. ```SqlManager``` is a main interface of Mirage. You can get it from ```Session``` and you can control transaction using ```Session``` also.
+ A basic example of searching using a SQL file. ```SqlManager``` is the main interface of Mirage. You can get it from the ```Session```. The ```Session``` is also responsible for transaction handling.
 
 ```java
 Session session = SessionFactory.getSession();
@@ -39,7 +39,7 @@ try {
 }
 ```
 
- ```Book``` is a POJO to mapping ```ResultSet```:
+Here the ```Book``` is a POJO to map each row of the ```ResultSet```:
 
 ```java
 public class Book {
@@ -50,7 +50,7 @@ public class Book {
 }
 ```
 
- ```BookParam``` is a parameter class:
+The ```BookParam``` is a parameter class:
 
 ```java
 public class BookParam {
@@ -59,8 +59,9 @@ public class BookParam {
   public Integer maxPrice;
 }
 ```
+but you can also use a ```HashMap``` with the required parameters as keys.
 
- /META-INF/selectProducts.sql:
+The external ```/META-INF/selectProducts.sql``` file:
 
 ```sql
 SELECT * FROM BOOK
@@ -81,9 +82,9 @@ ORDER BY BOOK_ID ASC
 
 ### 2WaySQL
 
- Mirage supports __2WaySQL__. This is based on Japanese O/R mapping framework [S2JDBC](http://s2container.seasar.org/2.4/ja/s2jdbc.html). 2WaySQL is the plain old SQL template. You can specify parameters and conditions using SQL comment. So these SQLs are executable using SQL client tools.
+ Mirage supports __2WaySQL__. This is inspired by the Japanese O/R mapping framework [S2JDBC](http://s2container.seasar.org/2.4/ja/s2jdbc.html). 2WaySQL is the plain old SQL template. You can specify parameters and conditions using SQL comments. So these SQLs are executable using any SQL client tool.
 
- For exmaple, the following SQL has a SQL comment(```/*author*/```), however it is executable as SQL.
+ For example, the following SQL statement has the SQL comment(```/*author*/```), but it's also executable in any SQL tool since it has a default value: (```'Naoki Takezoe'```).
 
 ```sql
 SELECT * FROM BOOK
@@ -91,21 +92,22 @@ WHERE AUTHOR = /*author*/'Naoki Takezoe'
 ORDER BY BOOK_ID ASC
 ```
 
- Mirage replaces ```/*author*/``` to a place holder and removes a word (```'Naoki Takezoe'```) after replaced SQL comment. Actually, Mirage would execute the following SQL.
+ At runtime, Mirage replaces ```/*author*/``` with the placeholder ```?``` and removes the default value of (```'Naoki Takezoe'```), so Mirage would execute the following SQL:
 
 ```sql
 SELECT * FROM BOOK
 WHERE AUTHOR = ?
 ORDER BY BOOK_ID ASC
 ```
+and would bind the required parameter.
 
  See [[2WaySQL]] to know details about 2WaySQL.
 
 ### SQL less Update
 
- Mirage can insert / update / delete using entity object (without SQL file).
+ Mirage can insert / update / delete using entity objects (without using SQL).
 
- Entity Class must have a primary key field with ```@PrimaryKey``` annotation:
+ The Entity Class must have a primary key field with annotated with ```@PrimaryKey```:
 
 ```java
 public class Book {
@@ -117,7 +119,7 @@ public class Book {
 }
 ```
 
- You should specify the generation type of primary keys. Mirage supports following generation types:
+ You should specify the generation type of primary keys. Mirage supports the following generation types:
 
 - GenerationType.APPLICATION
 
@@ -157,17 +159,17 @@ book.price = 20;
 sqlManager.insertEntity(entity);
 ```
 
- You can also select entity using ```SqlManager#findEntity()```.
+ You can also select an entity using ```SqlManager#findEntity()```.
 
 ```java
 Book book = sqlManager.findEntity(Book.class, bookId);
 ```
 
- Please note that Mirage does not support relationship between entities because it may bring complexity into Mirage.
+ Please note that Mirage does not support relationships between entities because it would make the framework too complex.
 
 ### Iteration Search
 
- ```SqlManager#getResultList()``` creates all entity instances and returns a list which contains them. If SQL returns a large result, it causes OutOfMemory.
+ ```SqlManager#getResultList()``` will instantiate all entities into a list, but for large large result sets it might causes ```OutOfMemoryError```.
 
  In these case, you should use ```SqlManager#iterate()``` instead of ```SqlManager#getResultList()```.
 
@@ -193,7 +195,7 @@ Integer result = sqlManager.iterate(
 
 ### Stored Procedure / Function
 
- Mirage can call stored procedures / functions by database independed way.
+ Mirage can call stored procedures / functions in a database independent manner.
 
 - SqlManager#call()
 
@@ -201,7 +203,7 @@ Integer result = sqlManager.iterate(
 
 - SqlManager#callForList()
 
-   Calls the function which returns the result list.
+   Calls the function which returns a result list.
 
 ```java
 // Parameter class
@@ -210,15 +212,15 @@ public class GetCountParam {
   public long deptId;
 }
 
-// Creates parameter object which give to stored function
+// Creates a parameter object to be passed to the stored procedure / function
 GetCountParam param = new GetCountParam();
 param.deptId = 1;
 
-// Calls a stored function and get a result value.
+// Calls a stored procedure / function and gets a result value.
 Long count = sqlManager.call(Long.class, "get_emp_count", param);
 ```
 
- Fields of the parameter class has annotation such as ```@In```, ```@Out```, ```@InOut``` and ```@ResultSet```. These annotations mean the parameter type.
+ Fields of the parameter class have annotations such as ```@In```, ```@Out```, ```@InOut``` and ```@ResultSet```. These annotations indicate the parameter type.
 
 - The field has no annotation or it has ```@In``` annotation, it means the IN parameter.
 - The field has ```@Out``` annotation, it means the OUT parameter.
