@@ -1,6 +1,6 @@
 Maven
 --------
- You can get Mirage from the Maven central repository. Add the following fragment into your pom.xml.
+ You can get Mirage-SQL from the Maven central repository. Add the following fragment into your pom.xml.
 
 ```xml
 <dependencies>
@@ -14,7 +14,7 @@ Maven
 
 jdbc.properties
 --------
- To use Mirage as standalone library, you have to create __jdbc.properties__ in classpath root. With JDBC 4.0 driver, you can omit jdbc.driver property.
+ To use Mirage-SQL as standalone library, you have to create __jdbc.properties__ in classpath root. With JDBC 4.0 driver, you can omit jdbc.driver property.
 
 ```
 jdbc.driver=org.h2.Driver
@@ -23,7 +23,7 @@ jdbc.user=sa
 jdbc.password=
 ```
 
-Please note that Mirage does not provide connection pooling in default configuration. If you want to enable connection pooling, see ```DBCPSessionImpl```.
+Please note that Mirage-SQL does not provide connection pooling in default configuration. If you want to enable connection pooling, see ```DBCPSessionImpl```.
 
  You can get SqlManager from ```Session```. Session is created by ```SessionFactory```. ```SessionFactory``` read jdbc.properties and initializes Session using this information.
 
@@ -32,11 +32,11 @@ Session session = SessionFactory.getSession();
 SqlManager sqlManager = session.getSqlManager();
 ```
 
- If you want to use Mirage with DI container such as Spring Framework or Google Guice, you have to configure Mirage for these container. See details at [[Integration]].
+ If you want to use Mirage-SQL with DI container such as Spring Framework or Google Guice, you have to configure Mirage for these container. See details at [[Integration]].
 
 OpenSessionInViewFilter
 --------
- Mirage can control transaction automatically using ```OpenSessionInViewFilter```. Register it in your web.xml as follows:
+ Mirage-SQL can control transaction automatically using ```OpenSessionInViewFilter```. Register it in your web.xml as follows:
 
 ```xml
 <filter>
