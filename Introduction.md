@@ -1,20 +1,20 @@
-What's Mirage?
+What's Mirage-SQL?
 --------
- Mirage is an easy and powerful SQL centric database access library. 
+ Mirage-SQL is an easy and powerful SQL centric database access library. 
 
  There are many Java based ORMs already, but they can't handle complex queries very well. In real-world business applications there's still the requirement to handle native SQLs. Some ORMs do support native SQLs, but most of them can't handle dynamic queries, ([MyBatis](https://code.google.com/p/mybatis/) being one of the few exceptions). Developers still need to assemble dynamic queries using error prone String operations, and due to the [PreparedStatement](http://docs.oracle.com/javase/7/docs/api/java/sql/PreparedStatement.html) shortcomings, the "indexed parameter hell" still remains an unsolved problem. 
 
- Mirage supports dynamic queries with named parameters (not indexed), all this from external SQL files. Parameters and the dynamic parts are embedded into SQL comments. So basically, an externalized Mirage SQL file is a dynamic SQL template, but it's also a plain SQL, executable by any SQL client tool. This feature: the "dynamic SQL template" of Mirage is called __2WaySQL__, and it solves all the issues mentioned above. 
+ Mirage-SQL supports dynamic queries with named parameters (not indexed), all this from external SQL files. Parameters and the dynamic parts are embedded into SQL comments. So basically, an externalized Mirage SQL file is a dynamic SQL template, but it's also a plain SQL, executable by any SQL client tool. This feature: the "dynamic SQL template" of Mirage-SQL is called __2WaySQL__, and it solves all the issues mentioned above. 
 
- Usually, update operations are simpler to develop than data selection, but applications that make use of allot of such updates are quite tedious to develop. Mirage also provides an easy way to insert / update / delete records using entity classes (without writing SQLs).
+ Usually, update operations are simpler to develop than data selection, but applications that make use of allot of such updates are quite tedious to develop. Mirage-SQL also provides an easy way to insert / update / delete records using entity classes (without writing SQLs).
 
 Quick Start
 --------
- The [[Configuration]] page details how to setup Mirage.
+ The [[Configuration]] page details how to setup Mirage-SQL.
 
-### First example of Mirage
+### First example of Mirage-SQL
 
- A basic example of searching using a SQL file. ```SqlManager``` is the main interface of Mirage. You can get it from the ```Session```. The ```Session``` is also responsible for transaction handling.
+ A basic example of searching using a SQL file. ```SqlManager``` is the main interface of Mirage.-SQL You can get it from the ```Session```. The ```Session``` is also responsible for transaction handling.
 
 ```java
 Session session = SessionFactory.getSession();
@@ -92,7 +92,7 @@ WHERE AUTHOR = /*author*/'Naoki Takezoe'
 ORDER BY BOOK_ID ASC
 ```
 
- At runtime, Mirage replaces ```/*author*/``` with the placeholder ```?``` and removes the default value of (```'Naoki Takezoe'```), so Mirage would execute the following SQL:
+ At runtime, Mirage-SQL replaces ```/*author*/``` with the placeholder ```?``` and removes the default value of (```'Naoki Takezoe'```), so Mirage-SQL would execute the following SQL:
 
 ```sql
 SELECT * FROM BOOK
@@ -105,7 +105,7 @@ and would bind the required parameter.
 
 ### SQL less Update
 
- Mirage can insert / update / delete using entity objects (without using SQL).
+ Mirage-SQL can insert / update / delete using entity objects (without using SQL).
 
  The Entity Class must have a primary key field with annotated with ```@PrimaryKey```:
 
@@ -119,7 +119,7 @@ public class Book {
 }
 ```
 
- You should specify the generation type of primary keys. Mirage supports the following generation types:
+ You should specify the generation type of primary keys. Mirage-SQL supports the following generation types:
 
 - GenerationType.APPLICATION
 
@@ -141,7 +141,7 @@ public Long id;
 
 - GenerationType.SEQUENCE
 
-   Primary keys are set by Mirage using sequence. In this strategy, you have to specify the sequence name at generator attribute of ```@PrimaryKey``` annotation.
+   Primary keys are set by Mirage-SQL using sequence. In this strategy, you have to specify the sequence name at generator attribute of ```@PrimaryKey``` annotation.
 
 ```java
 @PrimaryKey(generationType=GenerationType.SEQUENCE, generator="USER_ID_SEQ")
@@ -165,7 +165,7 @@ sqlManager.insertEntity(entity);
 Book book = sqlManager.findEntity(Book.class, bookId);
 ```
 
- Please note that Mirage does not support relationships between entities because it would make the framework too complex.
+ Please note that Mirage-SQL does not support relationships between entities because it would make the framework too complex.
 
 ### Iteration Search
 
@@ -195,7 +195,7 @@ Integer result = sqlManager.iterate(
 
 ### Stored Procedure / Function
 
- Mirage can call stored procedures / functions in a database independent manner.
+ Mirage-SQL can call stored procedures / functions in a database independent manner.
 
 - SqlManager#call()
 
