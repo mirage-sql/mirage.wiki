@@ -1,4 +1,4 @@
-Mirage is an easy and powerful SQL centric database access library for Java which provides the dynamic SQL template by plain SQL.
+Mirage-SQL is an easy and powerful SQL centric database access library for Java which provides the dynamic SQL template by plain SQL.
 
 ```sql
 SELECT * FROM BOOK
