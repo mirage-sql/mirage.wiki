@@ -1,6 +1,6 @@
 MockSqlManager
 --------
- Mirage provides ```MockSqlManager``` for unit testing of classes which use ```SqlManager```.
+ Mirage-SQL provides ```MockSqlManager``` for unit testing of classes which use ```SqlManager```.
 
  Using ```MockSqlManager``` instead of ```SqlManager```, you can execute a your code which uses ```SqlManager``` without database. You can configure results of ```MockSqlManager``` and verify executed SQLs using ```MirageTestContext```.
 
