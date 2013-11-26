@@ -1,9 +1,8 @@
-You can use Mirage with other frameworks such as Spring Framework or Google Guice.
+You can use Mirage-SQL with other frameworks such as Spring Framework or Google Guice.
 
 Spring Framework
 --------
- Mirage can work with [Spring Framework](http://www.springsource.org/) using ```SpringConnectionProvider```
-instead of ```DefaultConnectionProvider```.
+ Mirage-SQL can work with [Spring Framework](http://www.springsource.org/) using ```SpringConnectionProvider``` instead of ```DefaultConnectionProvider```.
 
 ```xml
 <bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
@@ -49,7 +48,7 @@ public void execute(){
 
 Google Guice
 --------
- You can use Mirage with [Google Guice](http://code.google.com/p/google-guice/) using ```MirageModule```.
+ You can use Mirage-SQL with [Google Guice](http://code.google.com/p/google-guice/) using ```MirageModule```.
 
 ```java
 Injector injector = Guice.createInjector(new MirageModule());
@@ -99,7 +98,7 @@ dao.insertEmployee(employee);
 
 Seasar2
 --------
- [Seasar2](http://s2container.seasar.org/2.4/en/) is a DI container which is used in Japan. Seasar2 already has a O/R mapper named S2JDBC. S2JDBC is similar to Mirage because we referred S2JDBC in various respects to design Mirage. However you can use Mirage instead of S2JDBC.
+ [Seasar2](http://s2container.seasar.org/2.4/en/) is a DI container which is used in Japan. Seasar2 already has a O/R mapper named S2JDBC. S2JDBC is similar to Mirage-SQL because we referred S2JDBC in various respects to design Mirage-SQL. However you can use Mirage-SQL instead of S2JDBC.
 
  Register ```SqlManager``` and ```SeasarConnectionProvider``` into your dicon file as follows:
 
