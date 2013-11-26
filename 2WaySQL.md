@@ -12,7 +12,7 @@ WHERE AUTHOR = /*author*/'Naoki Takezoe'
 ORDER BY BOOK_ID ASC
 ```
 
- Mirage replaces ```/*author*/``` to a place holder and removes a word (```'Naoki Takezoe'```) after replaced SQL comment. Actually, Mirage would execute the following SQL.
+ Mirage-SQL replaces ```/*author*/``` to a place holder and removes a word (```'Naoki Takezoe'```) after replaced SQL comment. Actually, Mirage-SQL would execute the following SQL.
 
 ```sql
 SELECT * FROM BOOK
@@ -29,7 +29,7 @@ SELECT * FROM BOOK
 ORDER BY /*$orderByColumn*/BOOK_ID ASC
 ```
 
- Mirage replaces ```/*$orderByColumn*/``` with given parameter string. This is mere string replacement, not place holder. So Mirage checks whether the semicolon is included in the string. If semicolon is included, Mirage throws an exception.
+ Mirage-SQL replaces ```/*$orderByColumn*/``` with given parameter string. This is mere string replacement, not place holder. So Mirage-SQL checks whether the semicolon is included in the string. If semicolon is included, Mirage-SQL throws an exception.
 
 IF, ELSE, END
 --------
