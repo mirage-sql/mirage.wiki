@@ -1,6 +1,7 @@
-1.2.2 - UNDER THE DEVELOPMENT
+1.2.2 - 22 Dec 2013
 --------
 - Update depended libraries
+- Add ```placeHolder``` attribute to ```@Column```
 
 1.2.1 - 9 Nov 2013
 --------
