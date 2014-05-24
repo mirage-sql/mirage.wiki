@@ -1,3 +1,9 @@
+1.2.3 - 24 May 2014
+--------
+- Add ```SessionFactory#getSession(Properties)```
+- Improve ```SpringConnectionProvider```
+- Specify ```UTF-8``` for conversion from SQL string to bytes in ```StringSqlResource#getInputStream```
+
 1.2.2 - 22 Dec 2013
 --------
 - Update depended libraries
