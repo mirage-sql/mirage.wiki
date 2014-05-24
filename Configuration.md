@@ -7,7 +7,7 @@ Maven
   <dependency>
     <groupId>jp.sf.amateras</groupId>
     <artifactId>mirage</artifactId>
-    <version>1.2.1</version>
+    <version>1.2.3</version>
   </dependency>
 </dependencies>
 ```
