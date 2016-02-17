@@ -1,3 +1,8 @@
+1.2.4 - Under the development
+--------
+- `Iterable` is available as bind object
+- Add `JndiSession`
+
 1.2.3 - 24 May 2014
 --------
 - Add ```SessionFactory#getSession(Properties)```
