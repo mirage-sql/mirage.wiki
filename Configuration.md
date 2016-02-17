@@ -1,17 +1,3 @@
-Maven
---------
- You can get Mirage-SQL from the Maven central repository. Add the following fragment into your pom.xml.
-
-```xml
-<dependencies>
-  <dependency>
-    <groupId>jp.sf.amateras</groupId>
-    <artifactId>mirage</artifactId>
-    <version>1.2.3</version>
-  </dependency>
-</dependencies>
-```
-
 jdbc.properties
 --------
  To use Mirage-SQL as standalone library, you have to create __jdbc.properties__ in classpath root. With JDBC 4.0 driver, you can omit jdbc.driver property.
