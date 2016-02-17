@@ -1,6 +1,6 @@
 What's 2WaySQL?
 --------
- 2WaySQL is the plain old SQL template. You can specify parameters and conditions using SQL comment. So these SQLs are executable using SQL client tools. This feature based on Japanese O/R mapping framework [S2JDBC](http://s2container.seasar.org/2.4/ja/s2jdbc.html).
+ 2WaySQL is the plain old SQL template. You can specify parameters and conditions using SQL comment. So template is executable using SQL client tools. This feature based on Japanese O/R mapping framework [S2JDBC](http://s2container.seasar.org/2.4/ja/s2jdbc.html).
 
 Parameter
 --------
