@@ -2,6 +2,7 @@
 --------
 - `Iterable` is available as bind object
 - Add `JndiSession`
+- Add minimal Dialect support for SQLite, Derby, SQLServer and DB2
 
 1.2.3 - 24 May 2014
 --------
