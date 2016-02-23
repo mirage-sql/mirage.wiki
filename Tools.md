@@ -12,3 +12,31 @@ gen.setDialect(new StandardDialect());
 // generate
 String source = gen.getEntitySource(conn, "BOOK", null, null);
 ```
+
+It's also available Ant task.
+
+```xml
+<project name="Mirage EntityGen" basedir="." default="gen_entity">
+
+ <target name="gen_entity">
+
+   <path id="class.path">
+     <fileset dir="lib">
+       <include name="*.jar" />
+     </fileset>
+   </path>
+
+   <taskdef name="entityGen"
+     classname="jp.sf.amateras.mirage.tool.EntityGenTask"
+     classpathref="class.path" />
+
+   <entityGen
+       driver="org.hsqldb.jdbc.JDBCDriver"
+       url="jdbc:hsqldb:mem:mirage_test"
+       user="sa"
+       password="" />
+
+ </target>
+
+</project>
+```
