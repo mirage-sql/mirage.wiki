@@ -13,7 +13,9 @@ gen.setDialect(new StandardDialect());
 String source = gen.getEntitySource(conn, "BOOK", null, null);
 ```
 
-It's also available Ant task.
+## Ant task
+
+The generation tool is also available as Ant task.
 
 ```xml
 <project name="Mirage EntityGen" basedir="." default="gen_entity">
