@@ -1,4 +1,7 @@
-1.2.4 - Under the development
+1.2.5 - Under the development
+--------
+
+1.2.4 - 09 February 2017
 --------
 - `Iterable` is available as bind object
 - Add `JndiSession`
