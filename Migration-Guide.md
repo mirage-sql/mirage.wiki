@@ -24,7 +24,7 @@ compile 'jp.sf.amateras:mirage:1.2.5'
 ```
 and 
 ```groovy
-compile 'com.miragesql:miragesql:1.2.5'
+compile 'com.miragesql:miragesql:1.3.0'
 ```
 
 ### Migrating from Mirage 1.3.0 to 2.0.x
