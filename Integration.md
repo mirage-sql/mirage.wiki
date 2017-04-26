@@ -1,4 +1,4 @@
-You can use Mirage-SQL with other frameworks such as Spring Framework or Google Guice.
+You can use Mirage-SQL with other frameworks such as Spring Framework, Google Guice or Seasar2.
 
 Spring Framework
 --------
