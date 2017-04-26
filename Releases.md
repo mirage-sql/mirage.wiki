@@ -1,6 +1,18 @@
-1.2.5 - Under the development
+2.0.0 - Under development
 --------
+- refactoring package names from ```jp.sf.amateras.mirage``` to ```com.miragesql.miragesql```
 
+1.3.0 - 25 April 2017
+--------
+- project was moved to a new GitHub Organisation: https://github.com/mirage-sql
+- dependencies were updated to the latest version
+- moved to Java 8
+- build script was migrated to Gradle
+
+1.2.5 - 11 April 2017
+--------
+- Maven POM updates
+ 
 1.2.4 - 09 February 2017
 --------
 - `Iterable` is available as bind object
