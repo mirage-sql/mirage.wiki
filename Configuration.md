@@ -27,7 +27,7 @@ OpenSessionInViewFilter
 ```xml
 <filter>
   <filter-name>OpenSessionInViewFilter</filter-name>
-  <filter-class>jp.sf.amateras.mirage.filter.OpenSessionInViewFilter</filter-class>
+  <filter-class>com.miragesql.miragesql.filter.OpenSessionInViewFilter</filter-class>
 </filter>
 
 <filter-mapping>
