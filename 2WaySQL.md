@@ -1,10 +1,12 @@
 What's 2WaySQL?
 --------
- 2WaySQL is the plain old SQL template. You can specify parameters and conditions using SQL comment. So template is executable using SQL client tools. This feature based on Japanese O/R mapping framework [S2JDBC](http://s2container.seasar.org/2.4/ja/s2jdbc.html).
+ 2WaySQL is just a plain old SQL template. You can specify parameters and conditions using SQL comments. So the template is executable using SQL client tools. This feature is based on the Japanese O/R mapping framework [S2JDBC](http://s2container.seasar.org/2.4/ja/s2jdbc.html).
 
 Parameter
 --------
- You can specify the parameter with ```/*parameter name*/``` comment. Here is the most simple example of parameter comment usage:
+ You can specify parametes with the ```/*parameter_name*/``` comment. This comment block might not contain spaces or DB specific optimizer hints, otherwise the Mirage-SQL parser won't recognize it as a **parameter**. 
+
+Here is the most simple example of parameter comment usage:
 
 ```sql
 SELECT * FROM BOOK
@@ -12,7 +14,7 @@ WHERE AUTHOR = /*author*/'Naoki Takezoe'
 ORDER BY BOOK_ID ASC
 ```
 
- Mirage-SQL replaces ```/*author*/``` to a place holder and removes a word (```'Naoki Takezoe'```) after replaced SQL comment. Actually, Mirage-SQL would execute the following SQL.
+ Mirage-SQL replaces all parameters like ```/*author*/``` with a place holders (default to ```?```) and removes the  word (```'Naoki Takezoe'```) after replaced SQL comment. Actually, Mirage-SQL would execute the following SQL.
 
 ```sql
 SELECT * FROM BOOK
@@ -33,7 +35,7 @@ ORDER BY /*$orderByColumn*/BOOK_ID ASC
 
 IF, ELSE, END
 --------
- You can assemble SQL dynamically using ```IF```, ```ELSE``` and ```END``` comment. The following SQL is a example of IF comment usage. IF condition is written as [OGNL](http://www.opensymphony.com/ognl/) expression.
+ You can assemble SQL dynamically using ```IF```, ```ELSE``` and ```END``` comment. The following SQL is a example of IF comment usage. IF condition is written as [OGNL](https://commons.apache.org/proper/commons-ognl/) expression.
 
 ```sql
 SELECT * FROM BOOK
