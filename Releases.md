@@ -2,6 +2,7 @@
 --------
 - refactored package names from ```jp.sf.amateras.mirage``` to ```com.miragesql.miragesql```
 - migrated from JUL to SLF4J logging
+- added HikariCP as an alternative connection pool
 
 1.3.0 - 25 April 2017
 --------
