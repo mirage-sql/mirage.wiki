@@ -1,6 +1,6 @@
 jdbc.properties
 --------
- To use Mirage-SQL as standalone library, you have to create __jdbc.properties__ in classpath root. With JDBC 4.0 driver, you can omit jdbc.driver property.
+ To use Mirage-SQL as standalone library, you have to create a __jdbc.properties__ file in the classpath root.
 
 ```
 jdbc.driver=org.h2.Driver
@@ -8,13 +8,22 @@ jdbc.url=jdbc:h2:tcp://localhost:9092/test
 jdbc.user=sa
 jdbc.password=
 ```
+With JDBC 4.0 driver, you can omit the ```jdbc.driver``` property.
 
-Please note that Mirage-SQL does not provide connection pooling in default configuration. If you want to enable connection pooling, see ```DBCPSessionImpl```.
+Please note that Mirage-SQL does not provide connection pooling in it's default configuration. If you want to enable connection pooling, see ```DBCPSessionImpl``` or ```HikariCPSessionImpl``` for details.
 
- You can get SqlManager from ```Session```. Session is created by ```SessionFactory```. ```SessionFactory``` read jdbc.properties and initializes Session using this information.
+ You can get an instance of ```SqlManager``` from the ```Session```. The ```Session``` is created by the ```SessionFactory``` by reading the properties from the ```jdbc.properties``` file.
 
 ```java
 Session session = SessionFactory.getSession();
+SqlManager sqlManager = session.getSqlManager();
+```
+
+ As an alternative one can pass the connection (or connection pool) properties directly to the ```SessionFactory```, without having the ```jdbc.properties``` file in the classpath:
+
+```java
+Propeties props = ... // get connection settings elswhere than jdbc.properties
+Session session = SessionFactory.getSession(props);
 SqlManager sqlManager = session.getSqlManager();
 ```
 
