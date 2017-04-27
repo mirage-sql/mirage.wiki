@@ -1,6 +1,7 @@
 2.0.0 - Under development
 --------
-- refactoring package names from ```jp.sf.amateras.mirage``` to ```com.miragesql.miragesql```
+- refactored package names from ```jp.sf.amateras.mirage``` to ```com.miragesql.miragesql```
+- migrated from JUL to SLF4J logging
 
 1.3.0 - 25 April 2017
 --------
