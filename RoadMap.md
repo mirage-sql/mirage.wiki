@@ -5,7 +5,6 @@ Features on the Road Map:
  - integration tests with the various DBs and use Docker to automate this. https://github.com/flapdoodle-oss/de.flapdoodle.embed.process could also be used.
  - more usage examples and documentation
  - add a static site generator
- - add the much faster https://github.com/brettwooldridge/HikariCP too besides the existing DBCP
 
 For a better maintainability:
 -----------------------------
