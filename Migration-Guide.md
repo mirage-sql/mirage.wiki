@@ -55,8 +55,17 @@ SEVERE  -> ERROR
 Mirage-SQL now supports [HikariCP](https://github.com/brettwooldridge/HikariCP). If you were using DBCP, please update your code to use HikariCP. Mirage-SQL has support for **all** HikariCP configuration properties: https://github.com/brettwooldridge/HikariCP#configuration-knobs-baby .
 
 #### 4. Deprecations
-Deprecated code from Mirage-SQL =<1.2.5 will be removed in 2.0.0 . 
-See removed methods in the following diffs: TBD..
+Deprecated code from Mirage-SQL =<1.2.5 was removed in 2.0.0 . 
+
+Methods having an ```sqlPath``` (a ```String``` representhing the path of an sql file) or an SQL itself, were deprecated and replaced with ones using ```SqlResource```.
+
+```java
+method(String sqlPath, ...) -> method(SqlResource resource, ...) 
+   ==>  method(new ClasspathSqlResource(sqlPath)) 
+
+method(String sql, ...) -> method(SqlResource resource, ...) 
+   ==> use new StringSqlResource(sql)
+```
 
 ## Migrating from Mirage 2.0.x to 2.1.x
 Mirage-SQL monolitic JAR was split in several smaller JARs.
