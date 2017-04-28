@@ -3,6 +3,7 @@
 - refactored package names from ```jp.sf.amateras.mirage``` to ```com.miragesql.miragesql```
 - migrated from JUL to SLF4J logging
 - added HikariCP as an alternative connection pool
+- deprecated code from Mirage-SQL =<1.2.5 was removed in the new major version 2.0.0 
 
 1.3.0 - 25 April 2017
 --------
