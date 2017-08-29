@@ -25,7 +25,7 @@ try {
   BookParam param = new BookParam();
 
   List<Book> result = sqlManager.getResultList(
-      Book.class, "/META-INF/selectBooks.sql", param);
+      Book.class, new ClasspathSqlResource("/META-INF/selectBooks.sql"), param);
 
   // ...
 
