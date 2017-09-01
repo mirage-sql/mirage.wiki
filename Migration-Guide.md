@@ -67,6 +67,15 @@ method(String sql, ...) -> method(SqlResource resource, ...)
    ==> use new StringSqlResource(sql)
 ```
 
+#### 5. Removed Utilities
+The following utilities:
+ - `com/miragesql/miragesql/util/Base64Util.java`
+ - `com/miragesql/miragesql/util/ArrayMap.java`
+ - `miragesql/miragesql/util/CaseInsensitiveMap.java`
+
+were removed, since Mirage-SQL wasn't using them anymore. If you were using those utilities, please use Apache Commons
+libraries, since there is the up to date implementation of them.
+
 ## Migrating from Mirage 2.0.x to 2.1.x
 Mirage-SQL monolitic JAR was split in several smaller JARs.
 
