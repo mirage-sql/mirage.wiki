@@ -77,6 +77,9 @@ were removed, since Mirage-SQL wasn't using them anymore. If you were using thos
 libraries, since there is the up to date implementation of them.
 
 ## Migrating from Mirage 2.0.x to 2.1.x
+Several new features from the [community wishlist](https://github.com/mirage-sql/mirage/wiki/Wishlist)
+
+## Migrating from Mirage 2.x.x to 3.0.x
 Mirage-SQL monolitic JAR was split in several smaller JARs.
 
 Take the following steps to to migrate your application:
