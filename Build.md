@@ -1,3 +1,13 @@
+Mirage-SQL consists of the following **modules** now:
+1. **Mirage-SQL** - `miragesql-2.1.0.jar` - the core functionality
+2. **Mirage-SQL Test** - `miragesql-test-2.1.0.jar` - the testing functionality
+3. **Mirage-SQL Integration** - `miragesql-integration-2.1.0.jar` - the integration with Spring, Guice and Seasar2
+
+The build and publishing order is also that above (because of module dependencies).
+The steps below must be performed for **each module**.
+
+Prerequisites
+-------------
 Building Mirage-SQL requires Java 8 and a correctly configured [Gradle](https://gradle.org/) 4.x instance.
 
 The simplest way to install and manage Gradle instances, is by using [SDKMNAN](http://sdkman.io/):
