@@ -80,9 +80,10 @@ libraries, since there is the up to date implementation of them.
 Mirage-SQL monolitic JAR was split into several smaller JARs:
  1. **Mirage-SQL** - `miragesql-2.1.0.jar` - the core functionality
  2. **Mirage-SQL Test** - `miragesql-test-2.1.0.jar` - the testing functionality
- 3. **Mirage-SQL Integration** - `miragesql-integration-2.1.0.jar` - the integration with Spring, Guice and Seasar2
+ 3. **Mirage-SQL Tools** - `miragesql-tools-2.1.0.jar` - the tooling
+ 4. **Mirage-SQL Integration** - `miragesql-integration-2.1.0.jar` - the integration with Spring, Guice and Seasar2
 
-Depending on your use case, the only migration needed is to include JAR #2 or #3 in your build system too.
+Depending on your use case, the only migration needed is to also include JAR #2, #3 or #4 in your build system.
 
 ## Migrating from Mirage 2.x.x to 3.0.x
 Several new features from the [community wishlist](https://github.com/mirage-sql/mirage/wiki/Wishlist)
