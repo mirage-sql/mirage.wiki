@@ -1,6 +1,6 @@
 ## Entity class generation tool
 
-You can generate Entity Classes from DB schemas using `com.miragesql.miragesql.tool.EntityGen`.
+You can generate Entity Classes from DB schemas using `com.miragesql.miragesql.tools.EntityGen`.
 
 ```java
 // setup
@@ -29,7 +29,7 @@ The generation tool is also available as Ant task.
    </path>
 
    <taskdef name="entityGen"
-     classname="com.miragesql.miragesql.tool.EntityGenTask"
+     classname="com.miragesql.miragesql.tools.EntityGenTask"
      classpathref="class.path" />
 
    <entityGen
