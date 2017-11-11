@@ -1,6 +1,6 @@
 2.1.0 - Under development
 --------
-- project modularisation: `miragesql` (the core), `miragesql-test` (testing framework), `miragesql-integration` (integration framework)
+- project modularisation: `miragesql` (the core), `miragesql-test` (testing framework), `miragesql-tools` (tooling) and `miragesql-integration` (integration framework)
 
 2.0.0 - 27 October 2017
 --------
