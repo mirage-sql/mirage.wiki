@@ -1,16 +1,19 @@
 User Documentation
 --------
 1. [[Introduction]]
-1. [[Configuration]]
-1. [[2WaySQL]]
-1. [[UnitTest]]
-1. [[Tools]]
-1. [[Integration]]
-1. [[Migration Guide]]
+2. [[Configuration]]
+3. [[2WaySQL]]
+4. [[UnitTest]]
+5. [[Tools]]
+6. [[Integration]]
+7. [[Scala]]
+8. [[Groovy]]
+9. [[Clojure]]
+10. [[Migration Guide]]
 
 Development
 --------
 1. [[Build]]
-1. [[RoadMap]]
-1. [[Wishlist]]
-1. [[Releases]]
+2. [[RoadMap]]
+3. [[Wishlist]]
+4. [[Releases]]

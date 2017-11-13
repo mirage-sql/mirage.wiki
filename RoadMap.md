@@ -8,6 +8,4 @@ Features on the Road Map:
 
 For a better maintainability:
 -----------------------------
- - remove unused utility functions, or use Apache Commons dependencies (for untilities that were just copied over)
-
- 
+ - remove unused utility functions, or use Apache Commons dependencies (for utilities that were just copied over)

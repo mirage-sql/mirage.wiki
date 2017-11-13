@@ -2,7 +2,7 @@ You can use Mirage-SQL with other frameworks such as Spring Framework, Google Gu
 
 Spring Framework
 --------
- Mirage-SQL can work with [Spring Framework](http://www.springsource.org/) using ```SpringConnectionProvider``` instead of ```DefaultConnectionProvider```.
+ Mirage-SQL can work with the [Spring Framework](http://www.springsource.org/) using `SpringConnectionProvider` instead of `DefaultConnectionProvider`.
 
 ```xml
 <bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
@@ -16,19 +16,19 @@ Spring Framework
   <property name="dataSource" ref="dataSource"/>
 </bean>
 
-<bean id="connectionProvider" class="jp.sf.amateras.mirage.integration.spring.SpringConnectionProvider">
+<bean id="connectionProvider" class="com.miragesql.miragesql.integration.spring.SpringConnectionProvider">
   <property name="transactionManager" ref="transactionManager" />
 </bean>
 
-<bean id="dialect" class="jp.sf.amateras.mirage.dialect.HyperSQLDialect"/>
+<bean id="dialect" class="com.miragesql.miragesql.dialect.HyperSQLDialect"/>
 
-<bean id="sqlManager" class="jp.sf.amateras.mirage.SqlManagerImpl">
+<bean id="sqlManager" class="com.miragesql.miragesql.SqlManagerImpl">
   <property name="connectionProvider" ref="connectionProvider" />
   <property name="dialect" ref="dialect" />
 </bean>
 ```
 
- You can use ```SqlManager``` as follow in your code:
+You can use `SqlManager` as follows in your code:
 
 ```java
 private SqlManager sqlManager;
@@ -44,11 +44,11 @@ public void execute(){
 }
 ```
 
- In Spring Framework, JDBC connection information are defined in Spring bean definition file, and transaction is controlled by AOP. So you don't need to make jdbc.properties and don't need to use ```Session``` and ```SessionFactory```.
+With the Spring Framework, JDBC connection information is defined in Spring bean definition file, and transactions are controlled by the AOP. So one does not need to make a `jdbc.properties` or to use `Session` and `SessionFactory`.
 
 Google Guice
 --------
- You can use Mirage-SQL with [Google Guice](http://code.google.com/p/google-guice/) using ```MirageModule```.
+ You can use Mirage-SQL with [Google Guice](https://github.com/google/guice) using `MirageModule`.
 
 ```java
 Injector injector = Guice.createInjector(new MirageModule());
@@ -71,7 +71,7 @@ try {
 }
 ```
 
- ```MirageModule``` supports ```@Transactional``` for automatic transaction control. It applies ```TransactionInterceptor``` to methods of managed components. ```TransactionInterceptor``` begins and commits / rollbacks a transaction automatically around the applied method. Of course, you can use ```OpenSessionInViewFilter``` instead of ```@Transactional``` in the web application.
+`MirageModule` supports `@Transactional` for automatic transaction control. It applies `TransactionInterceptor` to methods of managed components. `TransactionInterceptor` begins and commits / rollbacks a transaction automatically around the applied method. Of course, you can use `OpenSessionInViewFilter` instead of ```@Transactional``` in the web application.
 
 ```java
 public class EmployeeDao {
@@ -98,16 +98,16 @@ dao.insertEmployee(employee);
 
 Seasar2
 --------
- [Seasar2](http://s2container.seasar.org/2.4/en/) is a DI container which is used in Japan. Seasar2 already has a O/R mapper named S2JDBC. S2JDBC is similar to Mirage-SQL because we referred S2JDBC in various respects to design Mirage-SQL. However you can use Mirage-SQL instead of S2JDBC.
+[Seasar2](http://s2container.seasar.org/2.4/en/) is a DI container which is used in Japan. Seasar2 already has a O/R mapper named S2JDBC. S2JDBC is similar to Mirage-SQL because we referred S2JDBC in various respects to design Mirage-SQL. However you can use Mirage-SQL instead of S2JDBC.
 
- Register ```SqlManager``` and ```SeasarConnectionProvider``` into your dicon file as follows:
+Register `SqlManager` and `SeasarConnectionProvider` into your dicon file as follows:
 
 ```xml
-<component class="jp.sf.amateras.mirage.integration.seasar.SeasarConnectionProvider" />
-<component class="jp.sf.amateras.mirage.SqlManagerImpl" />
+<component class="com.miragesql.miragesql.integration.seasar.SeasarConnectionProvider" />
+<component class="com.miragesql.miragesql.SqlManagerImpl" />
 ```
 
- You can use ```SqlManager``` as follow in your code:
+ You can use `SqlManager` as follow in your code:
 
 ```java
 @Resource

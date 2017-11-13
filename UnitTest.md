@@ -1,10 +1,10 @@
 MockSqlManager
 --------
- Mirage-SQL provides ```MockSqlManager``` for unit testing of classes which use ```SqlManager```.
+**`Mirage-SQL`** provides `MockSqlManager` for unit testing of classes which use `SqlManager`.
 
- Using ```MockSqlManager``` instead of ```SqlManager```, you can execute a your code which uses ```SqlManager``` without database. You can configure results of ```MockSqlManager``` and verify executed SQLs using ```MirageTestContext```.
+Using `MockSqlManager` instead of ```SqlManager```, you can execute a your code which uses `SqlManager` without a database. You can configure results of `MockSqlManager` and verify executed SQLs using `MirageTestContext`.
 
- An example of TestCase which uses ```MockSqlManager``` is below:
+An example of TestCase which uses `MockSqlManager` is below:
 
 ```java
 @Test
@@ -36,8 +36,8 @@ public void testGetBookById(){
 }
 ```
 
- If returned values has been not configured, ```MockSqlManager``` returns following values as a result.
+If returned values has been not configured, `MockSqlManager` returns following values as a result.
 
-- __empty list__ for ```SqlManager#getResultList()```
-- __null__ for ```SqlManager#getSingleResult()```
-- __1__ for ```SqlManager#insertEntity()```, ```SqlManager#updateEntity()```, ```SqlManager#deleteEntity()```
+- **empty list** for `SqlManager#getResultList()`
+- **null** for `SqlManager#getSingleResult()`
+- **1** for `SqlManager#insertEntity()`, `SqlManager#updateEntity()`, `SqlManager#deleteEntity()`
