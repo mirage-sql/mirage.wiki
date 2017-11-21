@@ -15,7 +15,7 @@ Wishes expressed by various users, collected here for later reference:
    - *"run SELECT SQLs"*
    - *r"un SELECT SQLs with user input for default values of parameters"*   
  - *"FAQ section"* - note: short how-to / recipes were requested 
- - *"JavaDocs published"* - for searching and linking
+ - ~~*"JavaDocs published"* - for searching and linking~~ - https://javadoc.io/doc/com.miragesql/miragesql/2.0.0
 
 Wishes mentioned in the Issue Tracker too:
  - *"List SQL parameters, default values and types"* - this one is also needed for most features above
