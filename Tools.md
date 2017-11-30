@@ -1,6 +1,6 @@
 ## Entity class generation tool
 
-With [Mirage-SQL Tools](https://github.com/mirage-sql/mirage-tools) you can generate Entity Classes for **Java** or **Groovy** out of DB schema using `com.miragesql.miragesql.tools.EntityGen#getEntitySource()` (also called *database reverse engineering*).
+With [Mirage-SQL Tools](https://github.com/mirage-sql/mirage-tools) you can generate Entity Classes for **Java**,  **Groovy** or **XML** out of a DB schema using `com.miragesql.miragesql.tools.EntityGen#getEntitySource()` (also called *database reverse engineering*).
 
 #### Java Entity generation:
 ```java
