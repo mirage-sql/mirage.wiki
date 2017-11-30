@@ -5,7 +5,7 @@
   - `miragesql-test` (testing framework)
   - `miragesql-tools` (tooling)
   - `miragesql-integration` (integration framework)
-- added Groovy Entity Generation support to [`miragesql-tools`](https://github.com/mirage-sql/mirage-tools) too. See the [WIKI Documentation](https://github.com/mirage-sql/mirage/wiki/Tools) for more details.
+- added new Groovy and XML Entity Generation support to [`miragesql-tools`](https://github.com/mirage-sql/mirage-tools) too. See the [WIKI Documentation](https://github.com/mirage-sql/mirage/wiki/Tools) for more details.
 - added experimental "Map as an Entity" support.
 
 2.0.0 - 27 October 2017
