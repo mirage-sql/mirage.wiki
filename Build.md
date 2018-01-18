@@ -7,6 +7,8 @@ Mirage-SQL consists of the following **modules** now:
 The build and publishing order is also that above (because of module dependencies).
 The steps below must be performed for **each of the 4 modules**.
 
+![Module Dependencies](https://github.com/mirage-sql/mirage/blob/master/dependencies.png)
+
 Prerequisites
 -------------
 Building Mirage-SQL requires Java 8 and a correctly configured [Gradle](https://gradle.org/) 4.x instance.
