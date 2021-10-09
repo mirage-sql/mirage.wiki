@@ -1,4 +1,4 @@
-2.1.0 - Under development
+2.1.0 - 4 November 2018
 --------
 - project was split into several modules:
   - `miragesql` (the core)
