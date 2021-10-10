@@ -1,3 +1,7 @@
+2.1.1 - 10 October 2021
+--------
+- Fix HikariCP issue
+
 2.1.0 - 4 November 2018
 --------
 - project was split into several modules:
