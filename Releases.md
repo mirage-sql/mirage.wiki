@@ -1,6 +1,6 @@
 2.1.2 - 23 October 2021
 --------
-- Merged all modules to the core project as Gradle subprojects for ease of development and management
+- merged all modules to the core project as Gradle subprojects for ease of development and management
 
 2.1.1 - 10 October 2021
 --------
