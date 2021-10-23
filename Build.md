@@ -1,9 +1,9 @@
 Mirage-SQL consists of the following **sub projects** now:
 
-1. **Mirage-SQL** - `miragesql-2.1.0.jar` - the core functionality
-2. **Mirage-SQL Test** - `miragesql-test-2.1.0.jar` - the testing functionality
-3. **Mirage-SQL Tools** - `miragesql-tools-2.1.0.jar` - the tooling
-4. **Mirage-SQL Integration** - `miragesql-integration-2.1.0.jar` - the integration with Spring, Guice and Seasar2
+1. **Mirage-SQL** - `miragesql-x.x.x.jar` - the core functionality
+2. **Mirage-SQL Test** - `miragesql-test-x.x.x.jar` - the testing functionality
+3. **Mirage-SQL Tools** - `miragesql-tools-x.x.x.jar` - the tooling
+4. **Mirage-SQL Integration** - `miragesql-integration-x.x.x.jar` - the integration with Spring, Guice and Seasar2
 
 Prerequisites
 -------------
